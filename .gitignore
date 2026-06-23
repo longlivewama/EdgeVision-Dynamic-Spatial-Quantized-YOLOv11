@@ -1,0 +1,94 @@
+# =============================================================================
+#  .gitignore — YOLOv11-Synthetic-Two-Class-Measurement
+#  Tracks: code, configs, optimized weights (best.onnx)
+#  Ignores: raw dataset images, heavy PyTorch checkpoints, caches, OS files
+# =============================================================================
+
+# ─── Raw Synthetic Dataset (15,000 images) ───────────────────────────────────
+# NEVER commit raw generated images — regenerate with: python run_generator.py
+dataset/images/
+dataset/labels/
+dataset/backgrounds/
+
+# ─── Heavy PyTorch Checkpoint Files ──────────────────────────────────────────
+# Only best.onnx (5.1 MB, FP16-quantized) is tracked — NOT the 21 MB .pt files
+runs/detect/runs/detect/square_yolo11n_mps/weights/best.pt
+runs/detect/runs/detect/square_yolo11n_mps/weights/last.pt
+*.pt
+
+# ─── Smoke Test Generated Data ───────────────────────────────────────────────
+smoke_test/images/
+smoke_test/labels/
+
+# ─── Python Caches & Bytecode ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyc
+
+# ─── Virtual Environments ─────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ─── Pip / Package Managers ───────────────────────────────────────────────────
+*.egg-info/
+dist/
+build/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ─── Jupyter Notebooks ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── Testing & Coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.coveragerc
+
+# ─── macOS System Files ───────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# ─── IDE & Editor Config ──────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ─── Ultralytics / YOLO Runtime Artefacts ────────────────────────────────────
+# Training run outputs EXCEPT the ONNX weights we explicitly track
+runs/detect/runs/detect/square_yolo11n_mps/train_batch*.jpg
+runs/detect/runs/detect/square_yolo11n_mps/labels.jpg
+runs/detect/runs/detect/square_yolo11n_mps/results.csv
+runs/detect/runs/detect/square_yolo11n_mps/args.yaml
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+generation.log
+training.log
+*.log
+
+# ─── Pre-trained Backbone (downloaded automatically at runtime) ───────────────
+yolo11n.pt
+
+# ─── Temporary / Miscellaneous ───────────────────────────────────────────────
+*.tmp
+*.bak
+*.orig
+.cache/
+tmp/
+temp/

@@ -1,0 +1,8 @@
+path: /Users/wama/Documents/grad_data/dataset
+train: images/train
+val: images/valid
+test: images/test
+nc: 2
+names:
+- square
+- rectangle
